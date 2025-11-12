@@ -15,4 +15,32 @@ public class Customer {
     String passportNumber;
     LocalDate enrollmentDate;
     Boolean active;
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getSurnames() {
+        return surnames;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public String getPassportNumber() {
+        return passportNumber;
+    }
+
+    public LocalDate getEnrollmentDate() {
+        return enrollmentDate;
+    }
+
+    public Boolean getActive() {
+        return active;
+    }
 }

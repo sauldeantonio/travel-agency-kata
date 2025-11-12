@@ -16,19 +16,48 @@ public class StructuralPatternExercices {
      * Te number of calories to return in a query is the summary of the calories of
      * the elements queried
      */
+    public static class Menu{
+        static List<Eateable> menu;
+
+        public Menu(List<Eateable> menu) {
+            this.menu = menu;
+        }
+    }
+
+    public interface Eateable{
+        Long getCalories();
+    }
+
     @Value
-    public static class Food {
+    public class Food implements Eateable{
         String name;
         Long caloresPer100g;
         Long weight;
-        Long getCalories() {
+        public Long getCalories() {
             return caloresPer100g * weight;
         }
+
+        public Food(String name, Long caloresPer100g, Long weight) {
+            this.name = name;
+            this.caloresPer100g = caloresPer100g;
+            this.weight = weight;
+        }
+
+        public Long getCaloresPer100g(){
+            return caloresPer100g;
+        }
+
     }
     @Value
-    public static class Dish {
+    public static class Dish implements Eateable{
         String name;
         List<Food> foodList;
+
+        public Dish(String name, List<Food> foodList) {
+            this.name = name;
+            this.foodList = foodList;
+        }
+
         public void addIngredient(Food food) {
             this.foodList.add(food);
         }
@@ -43,7 +72,11 @@ public class StructuralPatternExercices {
          * A menu can is a list of Dishes, or individuals Food, see following example
          * Use the proper structural pattern
          */
-        return 0L;
+        Long calories=0L;
+        for(Eateable eateable : Menu.menu){
+            calories+=eateable.getCalories();
+        }
+        return calories;
     }
     @Test
     public void testCalories() {
@@ -58,6 +91,7 @@ public class StructuralPatternExercices {
         Dish completeBuger = new Dish("COMPLETE BURGER", List.of(potato, bread, burger));
         Dish greenSalad = new Dish("GREEN SALAD", List.of(lettuce, tomato));
         List<Object> menu = List.of(greenSalad, completeBuger, ketchup, apple);
-        log.info("Calories: {}", getCalores());
+        System.out.println("Calories:"+ getCalores());
+        //log.info("Calories: {}", getCalores());
     }
 }
